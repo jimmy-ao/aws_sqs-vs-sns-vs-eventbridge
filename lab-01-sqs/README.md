@@ -88,7 +88,7 @@ In the logs (timestamps and request IDs trimmed), three orders get cooked straig
 
 ### 3. Watch SQS lose patience
 
-The refused orders come back every 60 seconds (the visibility timeout). After the third refusal, about 2 to 3 minutes later, they move to the DLQ:
+The refused orders come back every 60 seconds (the visibility timeout). After the third refusal, about 3 minutes after you sent them, they move to the DLQ:
 
 ```bash
 aws sqs get-queue-attributes --region eu-north-1 \

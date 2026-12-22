@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="a-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+    <marker id="a-fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D13212"/></marker>
+    <marker id="a-manual" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A73E8"/></marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15"/></filter>
+  </defs>
+
+  <rect width="1200" height="700" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="40" y="44" font-size="24" font-weight="bold" fill="#232F3E">Lab 1 — Pizza-as-a-Service on Amazon SQS</text>
+  <text x="40" y="70" font-size="14" fill="#5F6B7A">Orders wait in line, the kitchen cooks them, pineapple goes to the dead-letter queue.</text>
+
+  <!-- Producer (outside AWS) -->
+  <rect x="30" y="245" width="180" height="120" rx="10" fill="#F2F3F3" stroke="#879196" stroke-width="1.5" filter="url(#sh)"/>
+  <g transform="translate(100,262)">
+    <rect x="0" y="0" width="40" height="30" rx="3" fill="#232F3E"/>
+    <path d="M7,9 l7,6 l-7,6" fill="none" stroke="#7AA116" stroke-width="2.5"/>
+    <line x1="18" y1="22" x2="30" y2="22" stroke="#FFFFFF" stroke-width="2.5"/>
+    <rect x="-6" y="31" width="52" height="5" rx="2" fill="#879196"/>
+  </g>
+  <text x="120" y="322" font-size="15" font-weight="bold" fill="#232F3E" text-anchor="middle">You (customer)</text>
+  <text x="120" y="342" font-size="12" fill="#5F6B7A" text-anchor="middle">send-orders.sh</text>
+  <text x="120" y="358" font-size="11" fill="#5F6B7A" text-anchor="middle">(SendMessageBatch)</text>
+
+  <!-- AWS account -->
+  <rect x="250" y="95" width="920" height="575" rx="12" fill="#FFF8F0" stroke="#232F3E" stroke-width="2"/>
+  <rect x="250" y="95" width="150" height="28" rx="12" fill="#232F3E"/>
+  <rect x="250" y="109" width="150" height="14" fill="#232F3E"/>
+  <text x="325" y="114" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">AWS account</text>
+
+  <!-- Region -->
+  <rect x="270" y="140" width="880" height="510" rx="10" fill="#F4F8FD" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="290" y="166" font-size="13" font-weight="bold" fill="#1A73E8">Region eu-north-1 (eun1)</text>
+
+  <!-- Orders queue -->
+  <rect x="310" y="225" width="200" height="110" rx="10" fill="#FFFFFF" stroke="#E7157B" stroke-width="2" filter="url(#sh)"/>
+  <rect x="310" y="225" width="8" height="110" rx="4" fill="#E7157B"/>
+  <g transform="translate(330,245)">
+    <rect x="0" y="0" width="12" height="26" rx="2" fill="#E7157B"/>
+    <rect x="15" y="0" width="12" height="26" rx="2" fill="#E7157B" opacity="0.75"/>
+    <rect x="30" y="0" width="12" height="26" rx="2" fill="#E7157B" opacity="0.5"/>
+  </g>
+  <text x="385" y="264" font-size="15" font-weight="bold" fill="#232F3E">SQS queue</text>
+  <text x="330" y="300" font-size="13" fill="#232F3E">l-sqs-eun1-orders</text>
+  <text x="330" y="320" font-size="12" fill="#5F6B7A">standard queue</text>
+
+  <!-- Queue note -->
+  <rect x="310" y="350" width="200" height="88" rx="6" fill="#FDEFF6" stroke="#E7157B" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="322" y="371" font-size="11.5" fill="#232F3E">SSE-SQS encryption</text>
+  <text x="322" y="390" font-size="11.5" fill="#232F3E">Long polling: 20 s</text>
+  <text x="322" y="409" font-size="11.5" fill="#232F3E">Visibility: 60 s (6x Lambda)</text>
+  <text x="322" y="428" font-size="11.5" fill="#232F3E">Redrive: maxReceiveCount 3</text>
+
+  <!-- Lambda kitchen -->
+  <rect x="640" y="225" width="200" height="110" rx="10" fill="#FFFFFF" stroke="#ED7100" stroke-width="2" filter="url(#sh)"/>
+  <rect x="640" y="225" width="8" height="110" rx="4" fill="#ED7100"/>
+  <g transform="translate(660,243)">
+    <rect x="0" y="0" width="32" height="32" rx="6" fill="#ED7100"/>
+    <text x="16" y="25" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-family="Georgia, serif">λ</text>
+  </g>
+  <text x="702" y="264" font-size="15" font-weight="bold" fill="#232F3E">Lambda</text>
+  <text x="660" y="300" font-size="13" fill="#232F3E">l-lambda-eun1-kitchen</text>
+  <text x="660" y="320" font-size="12" fill="#5F6B7A">python3.13 · arm64</text>
+
+  <!-- Lambda note -->
+  <rect x="640" y="350" width="200" height="88" rx="6" fill="#FFF3E6" stroke="#ED7100" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="652" y="371" font-size="11.5" fill="#232F3E">IAM role l-iam-eun1-kitchen:</text>
+  <text x="652" y="390" font-size="11.5" fill="#232F3E">Receive / Delete / Change-</text>
+  <text x="652" y="409" font-size="11.5" fill="#232F3E">Visibility on the queue only</text>
+  <text x="652" y="428" font-size="11.5" fill="#232F3E">ReportBatchItemFailures</text>
+
+  <!-- CloudWatch Logs -->
+  <rect x="940" y="225" width="190" height="110" rx="10" fill="#FFFFFF" stroke="#3F8624" stroke-width="2" filter="url(#sh)"/>
+  <rect x="940" y="225" width="8" height="110" rx="4" fill="#3F8624"/>
+  <g transform="translate(960,243)">
+    <rect x="0" y="0" width="28" height="34" rx="3" fill="#3F8624"/>
+    <line x1="6" y1="9" x2="22" y2="9" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="6" y1="17" x2="22" y2="17" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="6" y1="25" x2="16" y2="25" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+  <text x="998" y="264" font-size="15" font-weight="bold" fill="#232F3E">CloudWatch</text>
+  <text x="960" y="300" font-size="13" fill="#232F3E">/aws/lambda/</text>
+  <text x="960" y="318" font-size="13" fill="#232F3E">l-lambda-eun1-kitchen</text>
+
+  <!-- Logs note -->
+  <rect x="940" y="350" width="190" height="50" rx="6" fill="#EEF6EA" stroke="#3F8624" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="952" y="371" font-size="11.5" fill="#232F3E">Retention: 7 days</text>
+  <text x="952" y="390" font-size="11.5" fill="#232F3E">Chef complaints live here</text>
+
+  <!-- DLQ -->
+  <rect x="310" y="505" width="200" height="110" rx="10" fill="#FFFFFF" stroke="#D13212" stroke-width="2" filter="url(#sh)"/>
+  <rect x="310" y="505" width="8" height="110" rx="4" fill="#D13212"/>
+  <g transform="translate(330,525)">
+    <rect x="0" y="0" width="12" height="26" rx="2" fill="#D13212"/>
+    <rect x="15" y="0" width="12" height="26" rx="2" fill="#D13212" opacity="0.75"/>
+    <rect x="30" y="0" width="12" height="26" rx="2" fill="#D13212" opacity="0.5"/>
+  </g>
+  <text x="385" y="544" font-size="15" font-weight="bold" fill="#232F3E">SQS DLQ</text>
+  <text x="330" y="580" font-size="13" fill="#232F3E">l-sqs-eun1-orders-dlq</text>
+  <text x="330" y="600" font-size="12" fill="#5F6B7A">retention 14 days</text>
+
+  <!-- DLQ note -->
+  <rect x="640" y="525" width="200" height="70" rx="6" fill="#FCEDEA" stroke="#D13212" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="652" y="546" font-size="11.5" fill="#232F3E">SSE-SQS encryption</text>
+  <text x="652" y="565" font-size="11.5" fill="#232F3E">Redrive allow: byQueue</text>
+  <text x="652" y="584" font-size="11.5" fill="#232F3E">(only the orders queue)</text>
+
+  <!-- Arrow 1: producer -> queue -->
+  <line x1="210" y1="305" x2="306" y2="305" stroke="#232F3E" stroke-width="2.5" marker-end="url(#a-main)"/>
+  <circle cx="230" cy="305" r="11" fill="#232F3E"/>
+  <text x="230" y="310" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+
+  <!-- Arrow 2: queue -> lambda -->
+  <line x1="510" y1="275" x2="636" y2="275" stroke="#232F3E" stroke-width="2.5" marker-end="url(#a-main)"/>
+  <circle cx="575" cy="275" r="11" fill="#232F3E"/>
+  <text x="575" y="280" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="575" y="258" font-size="11" fill="#5F6B7A" text-anchor="middle">poll · batch of 5</text>
+
+  <!-- Arrow 3: lambda -> logs -->
+  <line x1="840" y1="275" x2="936" y2="275" stroke="#232F3E" stroke-width="2.5" marker-end="url(#a-main)"/>
+  <circle cx="888" cy="275" r="11" fill="#232F3E"/>
+  <text x="888" y="280" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="888" y="258" font-size="11" fill="#5F6B7A" text-anchor="middle">logs</text>
+
+  <!-- Arrow 4: queue -> DLQ (failure) -->
+  <path d="M310,320 L288,320 L288,560 L306,560" fill="none" stroke="#D13212" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#a-fail)"/>
+  <circle cx="288" cy="470" r="11" fill="#D13212"/>
+  <text x="288" y="475" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="300" y="498" font-size="11" fill="#D13212">after 3 failed receives</text>
+
+  <!-- Arrow 5: DLQ -> queue (manual redrive) -->
+  <path d="M510,545 L575,545 L575,320 L514,320" fill="none" stroke="#1A73E8" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#a-manual)"/>
+  <circle cx="575" cy="470" r="11" fill="#1A73E8"/>
+  <text x="575" y="475" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="590" y="498" font-size="11" fill="#1A73E8">redrive-dlq.sh</text>
+
+  <!-- Legend -->
+  <rect x="900" y="470" width="230" height="150" rx="8" fill="#FFFFFF" stroke="#879196" stroke-width="1"/>
+  <text x="916" y="494" font-size="13" font-weight="bold" fill="#232F3E">Legend</text>
+  <line x1="916" y1="518" x2="966" y2="518" stroke="#232F3E" stroke-width="2.5" marker-end="url(#a-main)"/>
+  <text x="978" y="522" font-size="12" fill="#232F3E">Main flow</text>
+  <line x1="916" y1="546" x2="966" y2="546" stroke="#D13212" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#a-fail)"/>
+  <text x="978" y="550" font-size="12" fill="#232F3E">Failure (automatic)</text>
+  <line x1="916" y1="574" x2="966" y2="574" stroke="#1A73E8" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#a-manual)"/>
+  <text x="978" y="578" font-size="12" fill="#232F3E">Redrive (manual)</text>
+  <rect x="916" y="592" width="16" height="12" rx="2" fill="#FDEFF6" stroke="#E7157B" stroke-dasharray="3 3"/>
+  <text x="978" y="603" font-size="12" fill="#232F3E">Config / security note</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplMDRhZmQxYy1jNzM2LTQ0ZmUtYjI0MC1jNDE2OWRmMGViNjMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNtbZyUYkOBfvdbi9CTb30IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MWFlNWQ1NS0yYmVlLTRjOGMtYmY2NS03MjA1ZjE3NjdjNGJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoP0Q+UaKTN7zNKQIK4P0EwAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggnCVqS3ZJ4T2rnpWkH5ZhtOakP8cgcO8nb4qO68mb+pGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDQ3uzbRUd5CxP6MMjs4ArgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPxbR0HriY0N6joYUU9ASjtrAueVuTTCiYPCNlWYTqeJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSjdZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmUwNGFmZDFjLWM3MzYtNDRmZS1iMjQwLWM0MTY5ZGYwZWI2My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZiZTMyMTMyLTAzNjgtNGY2OC1hNmMzLTZiZmJmZTlkMDQxNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCcJWpLdknhPauelaQflmG05qQ/xyBw7ydvio7ryZv6kaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggVNEWe0Saiwlg+ONABNTDKsa3RctqXr9PLnddsvjFqMqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkOihfGFivikWsi81F6Eq/4CNmhjwZScqSKGGTpyXAg50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQN/HhYl4/GC8Eh10MgVn/wPxMTqDomGHEo0QLnfhcZmuvcMwQPBQDSDXGEgbYvT+pHCLA+SyLhLgU2z9CcEjVUM=</c2pa:manifest></metadata></svg>
